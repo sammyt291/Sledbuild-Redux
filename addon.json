@@ -1,0 +1,6 @@
+{
+  "title": "Sledbuild Redux",
+  "type": "gamemode",
+  "tags": ["fun", "build", "race"],
+  "ignore": [".git/*"]
+}

@@ -1,0 +1,32 @@
+AddCSLuaFile("shared.lua")
+AddCSLuaFile("cl_init.lua")
+AddCSLuaFile("client/cl_hud.lua")
+AddCSLuaFile("client/cl_context.lua")
+AddCSLuaFile("client/cl_challenges.lua")
+
+include("shared.lua")
+include("server/sv_config.lua")
+include("server/sv_net.lua")
+include("server/sv_map.lua")
+include("server/sv_sleds.lua")
+include("server/sv_challenges.lua")
+include("server/sv_rounds.lua")
+include("server/sv_votes.lua")
+include("server/sv_leaderboards.lua")
+
+function GM:Initialize()
+    BaseClass.Initialize(self)
+    SBR.Config.Initialize()
+    SBR.Map.Initialize()
+    SBR.Leaderboards.Initialize()
+    SBR.Rounds.Initialize()
+end
+
+function GM:InitPostEntity()
+    BaseClass.InitPostEntity(self)
+    timer.Simple(0, function()
+        SBR.Map.CacheEntities()
+        SBR.Map.CloseGates()
+        SBR.Leaderboards.SpawnPersistedBoards()
+    end)
+end
